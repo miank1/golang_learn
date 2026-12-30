@@ -5,7 +5,7 @@ import (
 	"sync"
 )
 
-func PrintNumbers(ch chan int, wg *sync.WaitGroup) {
+func print(wg *sync.WaitGroup) {
 	defer wg.Done()
 	for i := 1; i <= 5; i++ {
 		fmt.Println(i)
@@ -14,18 +14,15 @@ func PrintNumbers(ch chan int, wg *sync.WaitGroup) {
 
 func main() {
 
-	ch := make(chan int, 5)
-	ch <- 1
-	ch <- 2
-	ch <- 3
-	ch <- 4
-	ch <- 5
-
 	var wg sync.WaitGroup
-
 	wg.Add(1)
 
-	go PrintNumbers(ch, &wg)
+	go print(&wg)
+
+	for i := 6; i <= 10; i++ {
+		fmt.Println(i)
+	}
 
 	wg.Wait()
+
 }
